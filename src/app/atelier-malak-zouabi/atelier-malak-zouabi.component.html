@@ -1,0 +1,69 @@
+<div class="atelier-container">
+  <h2>Gestion des Ateliers (AtelierMalakZouabi)</h2>
+
+  <form [formGroup]="atelierForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nom">Nom de l'atelier</label>
+      <input type="text" id="nom" formControlName="nom" class="form-control">
+      <div *ngIf="atelierForm.get('nom')?.invalid && (atelierForm.get('nom')?.dirty || atelierForm.get('nom')?.touched)" class="error">
+        <div *ngIf="atelierForm.get('nom')?.errors?.['required']">Le nom est obligatoire.</div>
+        <div *ngIf="atelierForm.get('nom')?.errors?.['minlength']">Le nom doit contenir au moins 5 caractères.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Formateur</label>
+      <input type="email" id="email" formControlName="emailFormateur" class="form-control">
+      <div *ngIf="atelierForm.get('emailFormateur')?.invalid && (atelierForm.get('emailFormateur')?.dirty || atelierForm.get('emailFormateur')?.touched)" class="error">
+        <div *ngIf="atelierForm.get('emailFormateur')?.errors?.['required']">L'email est obligatoire.</div>
+        <div *ngIf="atelierForm.get('emailFormateur')?.errors?.['email']">Format email invalide.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="mbr">Nombre de Participants</label>
+      <input type="number" id="mbr" formControlName="nbrParticipant" class="form-control">
+      <div *ngIf="atelierForm.get('nbrParticipant')?.invalid && (atelierForm.get('nbrParticipant')?.dirty || atelierForm.get('nbrParticipant')?.touched)" class="error">
+        <div *ngIf="atelierForm.get('nbrParticipant')?.errors?.['required']">Le nombre de participants est obligatoire.</div>
+        <div *ngIf="atelierForm.get('nbrParticipant')?.errors?.['min']">Doit être supérieur à 15.</div>
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label for="statut">Statut (Actif/Inactif)</label>
+      <input type="checkbox" id="statut" formControlName="statut">
+    </div>
+
+    <button type="submit" [disabled]="atelierForm.invalid" class="btn btn-primary">{{ isEditMode ? 'Modifier' : 'Ajouter' }}</button>
+    <button type="button" (click)="resetForm()" class="btn btn-secondary" *ngIf="isEditMode">Annuler</button>
+  </form>
+
+  <hr>
+
+  <h3>Liste des Ateliers</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Email Formateur</th>
+        <th>Participants</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let atelier of ateliers">
+        <td>{{ atelier.id }}</td>
+        <td>{{ atelier.nom }}</td>
+        <td>{{ atelier.emailFormateur }}</td>
+        <td>{{ atelier.nbrParticipant }}</td>
+        <td>{{ atelier.statut ? 'Actif' : 'Inactif' }}</td>
+        <td>
+          <button (click)="editAtelier(atelier)" class="btn btn-sm btn-info">Editer</button>
+          <button (click)="deleteAtelier(atelier.id)" class="btn btn-sm btn-danger">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
